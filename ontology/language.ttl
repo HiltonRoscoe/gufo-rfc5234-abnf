@@ -28,9 +28,18 @@
 # T5, AugmentedBnf. No owner axiom is false of this class. markup:FormalLanguage
 #   is the rule-set a publication defines, an abstract individual, and the
 #   publication is a different individual. ABNF is that kind of rule-set.
-# T5, Rule. No owner axiom is false of this class. markup:Constraint is a rule
-#   that is the same rule for every subject and does not itself obtain or fail.
-#   An ABNF rule is that kind of rule. The character sequence that spells it is not the rule.
+#   Its constituents are productions, abstract syntax, and constraints.
+# Rule. This owner axiom is false of abnf:Rule: applying a markup:Constraint
+#   yields a markup:Violation of a gufo:Endurant, and markup:violationSubject
+#   ranges over gufo:Endurant. A production and a constraint are different
+#   constituents of a formal language. An ABNF rule is a production. The match
+#   is string induction, recorded in ontology/coverage.ttl for clauses 2.3 and
+#   3.1–3.8 and 3.10, because OWL 2 DL does not state that induction. The
+#   ontology does not state that the match is a markup:Violation of an endurant.
+#   A subject string is not that endurant. Separating the character sequence
+#   from the rule does not make the rule the constraint. abnf:hasRule relates
+#   the language to the rule. The class is an abstract individual. No second
+#   constraint class is declared here. No missing owner is imported.
 # T5, CoreRule. No owner axiom is false of this class. A core rule is a rule.
 #   Appendix B adds that the convenience lexicon is separate from the metalanguage's
 #   formal status. Rule does not forbid that.
@@ -43,9 +52,9 @@
     owl:imports <https://hiltonroscoe.com/ns/gufo/abnf#> ;
     dc:title "gUFO-RFC 5234 ABNF language"@en ;
     rdfs:comment """
-        Phase 2. ABNF is a formal language. A rule is an abstract individual.
-        The match is recorded. The spine imports gUFO and markup only.
-        Particular, then stereotype, is named on each class below.
+        Phase 2. ABNF is a formal language. A rule is a production and an
+        abstract individual. The match is recorded. The spine imports gUFO
+        and markup only. Particular, then stereotype, is named on each class below.
     """@en .
 
 skos:definition a owl:AnnotationProperty .
@@ -61,12 +70,12 @@ abnf:AugmentedBnf a owl:Class , gufo:AbstractIndividualType ;
     owl:disjointWith abnf:Rule , markup:NormativePublication .
 
 # Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
-# T5 narrowing of markup:Constraint. No owner axiom is false of this class.
+# Direct parent gufo:AbstractIndividual. Not a subclass of markup:Constraint.
 abnf:Rule a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf markup:Constraint ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:label "ABNF rule"@en ;
-    skos:definition "An abstract individual named in an augmented BNF grammar. It is the same rule for every subject string, and it does not itself obtain or fail. The character sequence that spells the rule is not this individual."@en ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The rule is not the publication, and it is not the formal language whose definition uses it. The match of the rule against a string is recorded."@en ;
+    skos:definition "A named production of an augmented BNF grammar. The individual is that production. The character sequence that spells it is not this individual."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The rule is a production of the formal language. It is not the publication, and it is not the formal language whose definition uses it. The match of the rule against a string is recorded."@en ;
     cov:clauseNumber "2.2" ;
     owl:disjointWith markup:NormativePublication .
 

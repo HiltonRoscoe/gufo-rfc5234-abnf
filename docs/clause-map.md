@@ -20,8 +20,8 @@ The spine imports `http://purl.org/nemo/gufo#` and `https://hiltonroscoe.com/ns/
 
 T5, before the axioms in `ontology/language.ttl`:
 
-- `abnf:AugmentedBnf` subclasses `markup:FormalLanguage`. No owner axiom is false of this class. A formal language is the rule-set a publication defines, and the publication is a different individual.
-- `abnf:Rule` subclasses `markup:Constraint`. No owner axiom is false of this class. A constraint is a rule that is the same rule for every subject and does not itself obtain or fail. The character sequence that spells an ABNF rule is not the rule.
+- `abnf:AugmentedBnf` subclasses `markup:FormalLanguage`. No owner axiom is false of this class. A formal language is the rule-set a publication defines, and the publication is a different individual. Its constituents are productions, abstract syntax, and constraints.
+- `abnf:Rule` is an abstract individual (`rdfs:subClassOf gufo:AbstractIndividual`). It is not a subclass of `markup:Constraint`. This owner axiom is false of the class: applying a constraint yields a `markup:Violation` of an endurant (`markup:violationSubject` ranges over `gufo:Endurant`). A production and a constraint are different constituents. The match is string induction, recorded for clauses 2.3 and 3.1–3.8 and 3.10, because OWL 2 DL does not state that induction. The ontology does not state that the match is a `markup:Violation` of an endurant. A subject string is not that endurant. `abnf:hasRule` relates the language to the rule. No second constraint class. No import of a missing owner.
 - `abnf:CoreRule` subclasses `abnf:Rule`. No owner axiom is false of this class. Appendix B keeps the convenience lexicon separate from the metalanguage's formal status.
 
 ABNF is a formal language. A rule is an abstract individual. The match is recorded. Later specifications cite `https://hiltonroscoe.com/ns/gufo/abnf#`. They do not re-axiomatize ABNF.
