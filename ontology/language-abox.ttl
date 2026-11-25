@@ -1,0 +1,86 @@
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/abnf#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/abnf#> ;
+    dc:title "gUFO-RFC 5234 ABNF language examples"@en ;
+    rdfs:comment """
+        Individuals for the phase-2 classes. The publication is not the language.
+        A rule of the metalanguage is not a core rule. Core rules are named so a
+        later specification can cite them instead of declaring them again.
+        No character sequence from the pinned edition is copied here.
+    """@en .
+
+abnf:rfc5234 a markup:NormativePublication ;
+    rdfs:label "RFC 5234"@en ;
+    rdfs:comment "The Standards Track publication of January 2008, STD 68. An object. It defines the language and is not that language."@en ;
+    markup:defines abnf:rfc5234Language .
+
+abnf:rfc5234Language a abnf:AugmentedBnf ;
+    rdfs:label "ABNF"@en ;
+    rdfs:comment "The formal language defined by RFC 5234. Later specifications cite this individual. They do not declare a second ABNF language."@en ;
+    abnf:hasRule abnf:rulelist , abnf:rule , abnf:rulename , abnf:defined-as ,
+        abnf:elements , abnf:c-wsp , abnf:c-nl , abnf:comment , abnf:alternation ,
+        abnf:concatenation , abnf:repetition , abnf:repeat , abnf:element ,
+        abnf:group , abnf:option , abnf:char-val , abnf:num-val , abnf:bin-val ,
+        abnf:dec-val , abnf:hex-val , abnf:prose-val .
+
+abnf:rulelist a abnf:Rule ; rdfs:label "rulelist"@en .
+abnf:rule a abnf:Rule ; rdfs:label "rule"@en .
+abnf:rulename a abnf:Rule ; rdfs:label "rulename"@en .
+abnf:defined-as a abnf:Rule ; rdfs:label "defined-as"@en .
+abnf:elements a abnf:Rule ; rdfs:label "elements"@en .
+abnf:c-wsp a abnf:Rule ; rdfs:label "c-wsp"@en .
+abnf:c-nl a abnf:Rule ; rdfs:label "c-nl"@en .
+abnf:comment a abnf:Rule ; rdfs:label "comment"@en .
+abnf:alternation a abnf:Rule ; rdfs:label "alternation"@en .
+abnf:concatenation a abnf:Rule ; rdfs:label "concatenation"@en .
+abnf:repetition a abnf:Rule ; rdfs:label "repetition"@en .
+abnf:repeat a abnf:Rule ; rdfs:label "repeat"@en .
+abnf:element a abnf:Rule ; rdfs:label "element"@en .
+abnf:group a abnf:Rule ; rdfs:label "group"@en .
+abnf:option a abnf:Rule ; rdfs:label "option"@en .
+abnf:char-val a abnf:Rule ; rdfs:label "char-val"@en .
+abnf:num-val a abnf:Rule ; rdfs:label "num-val"@en .
+abnf:bin-val a abnf:Rule ; rdfs:label "bin-val"@en .
+abnf:dec-val a abnf:Rule ; rdfs:label "dec-val"@en .
+abnf:hex-val a abnf:Rule ; rdfs:label "hex-val"@en .
+abnf:prose-val a abnf:Rule ; rdfs:label "prose-val"@en .
+
+# Appendix B. Named so later specifications cite these individuals.
+# Not abnf:hasRule of the metalanguage: the appendix keeps them separate.
+abnf:ALPHA a abnf:CoreRule ; rdfs:label "ALPHA"@en .
+abnf:BIT a abnf:CoreRule ; rdfs:label "BIT"@en .
+abnf:CHAR a abnf:CoreRule ; rdfs:label "CHAR"@en .
+abnf:CR a abnf:CoreRule ; rdfs:label "CR"@en .
+abnf:CRLF a abnf:CoreRule ; rdfs:label "CRLF"@en .
+abnf:CTL a abnf:CoreRule ; rdfs:label "CTL"@en .
+abnf:DIGIT a abnf:CoreRule ; rdfs:label "DIGIT"@en .
+abnf:DQUOTE a abnf:CoreRule ; rdfs:label "DQUOTE"@en .
+abnf:HEXDIG a abnf:CoreRule ; rdfs:label "HEXDIG"@en .
+abnf:HTAB a abnf:CoreRule ; rdfs:label "HTAB"@en .
+abnf:LF a abnf:CoreRule ; rdfs:label "LF"@en .
+abnf:LWSP a abnf:CoreRule ; rdfs:label "LWSP"@en .
+abnf:OCTET a abnf:CoreRule ; rdfs:label "OCTET"@en .
+abnf:SP a abnf:CoreRule ; rdfs:label "SP"@en .
+abnf:VCHAR a abnf:CoreRule ; rdfs:label "VCHAR"@en .
+abnf:WSP a abnf:CoreRule ; rdfs:label "WSP"@en .
+
+abnf:usAscii a markup:ReferencedPublication ;
+    rdfs:label "US-ASCII"@en ;
+    rdfs:comment "ANSI X3.4-1986, the normative character set cited for terminal values. Citation only. The code chart is not pinned, and no character-code class is declared here."@en .
+
+abnf:rfc4234 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4234"@en ;
+    rdfs:comment "The obsoleted edition of this notation, October 2005. This ontology models RFC 5234, January 2008. Citation, not an import."@en .
+
+abnf:rfc733 a markup:ReferencedPublication ;
+    rdfs:label "RFC 733"@en ;
+    rdfs:comment "Informative historical citation, November 1977. Not an import."@en .
+
+abnf:rfc822 a markup:ReferencedPublication ;
+    rdfs:label "RFC 822"@en ;
+    rdfs:comment "Informative historical citation, August 1982. Not an import."@en .

@@ -1,0 +1,54 @@
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The language gate executes this file. A negative is an inconsistency probe
+# or an asserted owl:disjointWith. An expected count of 0 is not used on an entailment.
+<https://hiltonroscoe.com/ns/gufo/abnf#language-cq> a owl:Ontology ;
+    dc:title "gUFO-RFC 5234 ABNF language competency questions"@en ;
+    rdfs:comment "Phase 2. The language is a formal language. A rule is an abstract individual. The publication is not the language, and a rule is not the language."@en .
+
+<https://hiltonroscoe.com/ns/gufo/abnf#cq-language-is-formal> a cq:Question ;
+    cq:id "language-is-formal" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX abnf: <https://hiltonroscoe.com/ns/gufo/abnf#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            abnf:rfc5234Language a markup:FormalLanguage .
+            abnf:rfc5234 markup:defines abnf:rfc5234Language .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/abnf#cq-rule-is-abstract> a cq:Question ;
+    cq:id "rule-is-abstract" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX abnf: <https://hiltonroscoe.com/ns/gufo/abnf#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { abnf:rule a gufo:AbstractIndividual . abnf:ALPHA a gufo:AbstractIndividual }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/abnf#cq-rule-not-language> a cq:Question ;
+    cq:id "rule-not-language" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left abnf:Rule ;
+    cq:right abnf:AugmentedBnf .
+
+<https://hiltonroscoe.com/ns/gufo/abnf#cq-publication-not-language> a cq:Question ;
+    cq:id "publication-not-language" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+        abnf:rfc5234 a abnf:AugmentedBnf .
+        """ .
