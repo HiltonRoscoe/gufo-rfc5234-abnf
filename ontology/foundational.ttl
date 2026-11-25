@@ -1,0 +1,32 @@
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/abnf#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-RFC 5234 ABNF spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. Modeled edition: RFC 5234, STD 68, January 2008.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module. The language and the rule
+        are in ontology/language.ttl. The reference rows are in that module
+        comment, before its axioms. The match is recorded there.
+        Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Follow gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype
+        of each class. Do not paste specification text.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        Later specifications cite this ontology. They do not re-axiomatize ABNF.
+        abnf:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+abnf:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

@@ -1,0 +1,87 @@
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. Modeled edition: RFC 5234, STD 68, January 2008.
+#
+# markup. The queue edge. The spine already imports https://hiltonroscoe.com/ns/gufo/markup#.
+#   Publication, formal language, constraint, violation, amends, and alignsWith stay there.
+#   This module does not declare those classes again.
+#
+# ANSI X3.4-1986 (US-ASCII). Normative reference of section 6.1. Cited edition "1986".
+#   No ontology. T4 citation. abnf:usAscii is a markup:ReferencedPublication.
+#   The code chart is not pinned. This module does not import an ontology for it
+#   and does not declare character-code classes.
+#
+# RFC 4234, October 2005. The obsoleted edition of this notation. No ontology.
+#   T4 citation. abnf:rfc4234 is a markup:ReferencedPublication.
+#   Not an import, and not a subclass of the language modeled here.
+#
+# RFC 733 (November 1977) and RFC 822 (August 1982). Informative references.
+#   T4 citation. Individuals only. Not an import.
+#
+# T5, AugmentedBnf. No owner axiom is false of this class. markup:FormalLanguage
+#   is the rule-set a publication defines, an abstract individual, and the
+#   publication is a different individual. ABNF is that kind of rule-set.
+# T5, Rule. No owner axiom is false of this class. markup:Constraint is a rule
+#   that is the same rule for every subject and does not itself obtain or fail.
+#   An ABNF rule is that kind of rule. The character sequence that spells it is not the rule.
+# T5, CoreRule. No owner axiom is false of this class. A core rule is a rule.
+#   Appendix B adds that the convenience lexicon is separate from the metalanguage's
+#   formal status. Rule does not forbid that.
+#
+# The match of a rule against a string is recorded. OWL 2 DL does not state the
+# induction over terminal sequences. Later specifications cite this ontology.
+# They do not re-axiomatize ABNF.
+
+<https://hiltonroscoe.com/ns/gufo/abnf#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/abnf#> ;
+    dc:title "gUFO-RFC 5234 ABNF language"@en ;
+    rdfs:comment """
+        Phase 2. ABNF is a formal language. A rule is an abstract individual.
+        The match is recorded. The spine imports gUFO and markup only.
+        Particular, then stereotype, is named on each class below.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T5 narrowing of markup:FormalLanguage. No owner axiom is false of this class.
+abnf:AugmentedBnf a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "augmented BNF"@en ;
+    skos:definition "The formal language whose rule-set is the notation of RFC 5234. One individual is that notation. The publication that states it is a different individual."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A specification language subclasses markup:FormalLanguage. The character grammar that spells the notation is not this class."@en ;
+    cov:clauseNumber "1" ;
+    owl:disjointWith abnf:Rule , markup:NormativePublication .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T5 narrowing of markup:Constraint. No owner axiom is false of this class.
+abnf:Rule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "ABNF rule"@en ;
+    skos:definition "An abstract individual named in an augmented BNF grammar. It is the same rule for every subject string, and it does not itself obtain or fail. The character sequence that spells the rule is not this individual."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The rule is not the publication, and it is not the formal language whose definition uses it. The match of the rule against a string is recorded."@en ;
+    cov:clauseNumber "2.2" ;
+    owl:disjointWith markup:NormativePublication .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T5 narrowing of abnf:Rule. No owner axiom is false of this class.
+abnf:CoreRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf abnf:Rule ;
+    rdfs:label "core rule"@en ;
+    skos:definition "A rule from the convenience lexicon that grammars written in ABNF commonly reuse. It is not a rule of the metalanguage's own definition."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Appendix B keeps these rules separate from the metalanguage and from its formal status. The terminal sequence a core rule matches is recorded."@en ;
+    cov:clauseNumber "B" .
+
+abnf:hasRule a owl:ObjectProperty ;
+    rdfs:label "has rule"@en ;
+    skos:definition "Relates an augmented BNF language to a rule of that language's own definition."@en ;
+    rdfs:domain abnf:AugmentedBnf ;
+    rdfs:range abnf:Rule ;
+    rdfs:comment "Core rules are not related by this property. They are not rules of the metalanguage's own definition."@en .

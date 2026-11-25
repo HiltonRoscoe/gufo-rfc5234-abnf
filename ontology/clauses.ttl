@@ -1,0 +1,209 @@
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/abnf#clauses> a owl:Ontology ;
+    dc:title "gUFO-RFC 5234 ABNF clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for RFC 5234. Numbers are the RFC section numbers. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+abnf:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Rule Definition"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Operators"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Rule Naming"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-2 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Rule Form"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-2 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-2-3 a cov:Clause ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Terminal Values"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-2 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-2-4 a cov:Clause ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "External Encodings"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-2 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Concatenation"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Alternatives"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-3 a cov:Clause ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Incremental Alternatives"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-4 a cov:Clause ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Value Range Alternatives"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-5 a cov:Clause ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseTitle "Sequence Group"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-6 a cov:Clause ;
+    cov:clauseNumber "3.6" ;
+    cov:clauseTitle "Variable Repetition"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-7 a cov:Clause ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseTitle "Specific Repetition"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-8 a cov:Clause ;
+    cov:clauseNumber "3.8" ;
+    cov:clauseTitle "Optional Sequence"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-9 a cov:Clause ;
+    cov:clauseNumber "3.9" ;
+    cov:clauseTitle "Comment"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-3-10 a cov:Clause ;
+    cov:clauseNumber "3.10" ;
+    cov:clauseTitle "Operator Precedence"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-3 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "ABNF Definition of ABNF"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-6-1 a cov:Clause ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-6 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-6-2 a cov:Clause ;
+    cov:clauseNumber "6.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause abnf:Clause-6 ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "Acknowledgements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Core ABNF of ABNF"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-B-1 a cov:Clause ;
+    cov:clauseNumber "B.1" ;
+    cov:clauseTitle "Core Rules"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-B ;
+    cov:owningPhase "P2" .
+
+abnf:Clause-B-2 a cov:Clause ;
+    cov:clauseNumber "B.2" ;
+    cov:clauseTitle "Common Encoding"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause abnf:Clause-B ;
+    cov:owningPhase "P2" .

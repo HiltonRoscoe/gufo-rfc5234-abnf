@@ -1,0 +1,124 @@
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/abnf#coverage> a owl:Ontology ;
+    dc:title "gUFO-RFC 5234 ABNF clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+abnf:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy abnf:AugmentedBnf .
+
+abnf:Coverage-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A rule name is a character sequence in the notation, and spellings that differ only by case name one rule. The rule is the abstract individual, not that sequence. An OWL IRI does not case-fold, so the naming convention stays recorded."@en .
+
+abnf:Coverage-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy abnf:Rule .
+
+abnf:Coverage-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A terminal value is a non-negative integer. Mapping that integer onto a character uses ANSI X3.4-1986, which is cited and whose code chart is not pinned. Which string a rule matches is the recorded match, because OWL 2 DL does not state that induction over terminal values."@en .
+
+abnf:Coverage-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The text places external character encodings outside this notation. The same syntax may be stored in more than one encoding. Those encodings are not classes of this ontology."@en .
+
+abnf:Coverage-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Concatenation says a rule matches an ordered string of contiguous terminal values. That match is an induction over a sequence. OWL 2 DL has no such induction, so the match stays recorded."@en .
+
+abnf:Coverage-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Alternation says a rule matches when any one alternative matches. That choice over sequences is the recorded match. OWL 2 DL does not state it."@en .
+
+abnf:Coverage-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An incremental alternative adds another match to a rule defined elsewhere. The added match is the recorded match. OWL 2 DL does not state it."@en .
+
+abnf:Coverage-3-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A value range matches any terminal integer in a closed numeric interval. The interval match is the recorded match. OWL 2 DL does not state that family of strings."@en .
+
+abnf:Coverage-3-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A sequence group is one element in the match, whose internal concatenation is ordered. The match stays recorded. OWL 2 DL does not state the group."@en .
+
+abnf:Coverage-3-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A variable repetition matches a count of elements between a minimum and a maximum. The counted match is the recorded match. OWL 2 DL does not state that count."@en .
+
+abnf:Coverage-3-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A specific repetition matches a fixed count of an element. The counted match is the recorded match. OWL 2 DL does not state that count."@en .
+
+abnf:Coverage-3-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional sequence matches either the grouped elements or the empty string. That match is the recorded match. OWL 2 DL does not state it."@en .
+
+abnf:Coverage-3-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A comment is source text that is not a rule. The rule is the abstract individual. The comment's character sequence is not an OWL class."@en .
+
+abnf:Coverage-3-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Operator precedence decides which match is built when alternatives and concatenations are mixed. That decision is part of the recorded match. OWL 2 DL does not state the precedence."@en .
+
+abnf:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4 spells the notation as a character grammar. The rule is the abstract individual, not the character sequence that spells it. OWL 2 DL does not state that grammar, so the concrete syntax stays recorded."@en .
+
+abnf:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section says security considerations do not bear on this notation. It states no syntax rule."@en .
+
+abnf:Coverage-6-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The only normative reference is ANSI X3.4-1986. No ontology of that standard is imported, and the code chart is not pinned. The citation is the individual abnf:usAscii."@en .
+
+abnf:Coverage-6-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RFC 733 and RFC 822 are informative historical citations. No ontology of either document is imported. The citations are the individuals abnf:rfc733 and abnf:rfc822."@en .
+
+abnf:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix names contributors. It states no syntax rule."@en .
+
+abnf:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "encoded" ;
+    cov:addressedBy abnf:CoreRule .
+
+abnf:Coverage-B-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Each core rule is an individual of abnf:CoreRule. The terminal sequence that individual matches depends on the US-ASCII chart, which is not pinned, and on the recorded match. Those sequences stay recorded."@en .
+
+abnf:Coverage-B-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The common encoding is network virtual ASCII and network byte order. Section 2.4 places external encoding outside the notation. It is not a class."@en .

@@ -1,0 +1,31 @@
+FILE references/rfc5234.html
+SECTIONS
+content		Augmented BNF for Syntax Specifications: ABNF
+page-3	content	 1 .  Introduction
+2-rule-definition	content	 2 .  Rule Definition
+2-1-rule-naming	2-rule-definition	 2.1 .  Rule Naming
+page-4	2-rule-definition	 2.2 .  Rule Form
+2-3-terminal-values	2-rule-definition	 2.3 .  Terminal Values
+page-6	2-rule-definition	 2.4 .  External Encodings
+3-operators	content	 3 .  Operators
+3-1-concatenation	3-operators	 3.1 .  Concatenation:  
+page-7	3-operators	 3.2 .  Alternatives:  
+3-3-incremental-alternatives-rule1-rule2	3-operators	 3.3 .  Incremental Alternatives: Rule1 =/ Rule2
+page-8	3-operators	 3.4 .  Value Range Alternatives:  
+3-5-sequence-group	3-operators	 3.5 .  Sequence Group:  
+page-9	3-operators	 3.6 .  Variable Repetition:  
+3-7-specific-repetition	3-operators	 3.7 .  Specific Repetition:  
+3-8-optional-sequence	3-operators	 3.8 .  Optional Sequence:  
+3-9-comment	3-operators	 3.9 .  Comment:  
+page-10	3-operators	 3.10 .  Operator Precedence
+4-abnf-definition-of-abnf	content	 4 .  ABNF Definition of ABNF
+page-12	content	 5 .  Security Considerations
+6-references	content	 6 .  References
+6-1-normative-references	6-references	 6.1 .  Normative References
+ref-US-ASCII	6-references	 6.2 .  Informative References
+page-13	content	 Appendix A .  Acknowledgements
+appendix-b-core-abnf-of-abnf	content	 Appendix B .  Core ABNF of ABNF
+b-1-core-rules	appendix-b-core-abnf-of-abnf	 B.1 .  Core Rules
+page-15	appendix-b-core-abnf-of-abnf	 B.2 .  Common Encoding
+PRODUCTIONS
+PROVISIONS
