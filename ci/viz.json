@@ -1,0 +1,7 @@
+{
+  "title": "gufo-rfc5234-abnf",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "language": "language.ttl"
+  }
+}
